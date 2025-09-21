@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Ak-Anous DSAT Exam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-header hidden" id="exam-header-bar">
+            <div class="header-left">
+                <span class="section-title" id="section-title"></span>
+            </div>
+            <div class="header-center">
+                <div class="timer" id="timeText"></div>
+            </div>
+            <div class="header-right">
+                <button class="tool-btn" id="calculator-toggle">Calculator</button>
+                <button class="tool-btn" id="qlist-toggle">Question List</button>
+            </div>
+        </header>
+
+        <div class="main-content-wrapper">
+            <section id="start-screen">
+                <h2 class="section-heading">Welcome to the Ak-Anous Exam Platform</h2>
+                <form id="student-form">
+                    <div class="form-group">
+                        <label for="student-name">Full Name:</label>
+                        <input type="text" id="student-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-phone">Phone Number:</label>
+                        <input type="tel" id="student-phone" required>
+                    </div>
+                    <button type="submit" class="button button--primary">Start Exam</button>
+                </form>
+            </section>
+
+            <section id="exam-screen" class="hidden">
+                <div class="main-layout">
+                    <div id="calculator-container" class="calculator-container hidden">
+                        <div id="calculator"></div>
+                    </div>
+                    
+                    <div class="question-area">
+                        <div class="question-header">
+                            <span class="question-number" id="question-number-text"></span>
+                            <button class="mark-for-review-btn" id="saveBtn">Mark for Review</button>
+                        </div>
+                        <div id="exam-container"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <aside id="qListMenu" class="qlist-menu hidden">
+                <div class="qlist-menu-header">
+                    <h3 class="sidebar-heading">Question Status</h3>
+                    <button id="closeMenuBtn" class="button button--secondary">Close</button>
+                </div>
+                <div id="qList" class="question-list"></div>
+            </aside>
+            
+            <section id="rest-screen" class="hidden">
+                <h2 class="section-heading">Rest Period</h2>
+                <p>You have finished the section. Please take a 5-minute break.</p>
+                <div class="timer">
+                    Time remaining: <span id="rest-timer-text"></span>
+                </div>
+                <button id="continue-btn" class="button button--primary" style="margin-top: 20px;">Continue to next section</button>
+            </section>
+
+            <section id="result-screen" class="hidden">
+                <h2 class="section-heading">Results</h2>
+                <div id="results-content"></div>
+            </section>
+        </div>
+
+        <footer class="bottom-footer hidden" id="exam-footer-bar">
+            <div class="footer-left">
+                <span id="student-name-footer"></span>
+            </div>
+            <div class="footer-center">
+                <span class="question-progress-text" id="question-progress-text"></span>
+            </div>
+            <div class="footer-right">
+                <button class="nav-btn prev-btn" id="prevBtn">Back</button>
+                <button class="nav-btn next-btn" id="nextBtn">Next</button>
+                <button class="nav-btn submit-btn hidden" id="submitBtn">End Section</button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="https://www.desmos.com/api/v1.8/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    <script src="script.js"></script>
+</body>
+</html>

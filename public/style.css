@@ -1,0 +1,254 @@
+:root {
+    --bluebook-header: #004c99;
+    --bluebook-light-gray: #f5f7fa;
+    --bluebook-border-gray: #dddddd;
+    --bluebook-active-blue: #1a73e8;
+    --bluebook-text: #333333;
+    --answered-green: #28a745;
+    --unanswered-red: #dc3545;
+    --saved-orange: #ffc107;
+    --font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bluebook-light-gray);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--bluebook-text);
+    font-size: 14px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Fixed Header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--bluebook-header);
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.header-left, .header-right, .header-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.section-title {
+    font-weight: bold;
+}
+.timer {
+    font-size: 18px;
+    font-weight: bold;
+}
+.tool-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Main Content Area - Scrolls inside the fixed header and footer */
+.main-content-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Start Screen */
+#start-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+.section-heading {
+    color: var(--bluebook-header);
+    border-bottom: 2px solid var(--bluebook-border-gray);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+#student-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+input[type="text"], input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.button--primary {
+    background-color: var(--bluebook-active-blue);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Exam Screen Layout */
+#exam-screen {
+    flex-grow: 1;
+}
+.main-layout {
+    display: flex;
+    gap: 20px;
+    height: 100%;
+    position: relative;
+}
+.question-area {
+    flex-grow: 1;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+.question-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.question-number {
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+.mark-for-review-btn {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.question-body {
+    line-height: 1.6;
+}
+.question-body p {
+    font-size: 16px;
+}
+
+/* Desmos Calculator Container */
+.calculator-container {
+    width: 400px;
+    height: 60vh;
+    border: 1px solid var(--bluebook-border-gray);
+    border-radius: 8px;
+    margin: 20px 0;
+}
+#calculator {
+    width: 100%;
+    height: 100%;
+}
+
+/* Question List Pop-up Menu */
+.qlist-menu {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Hidden by default */
+    width: 300px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease-in-out;
+}
+.qlist-menu.visible {
+    right: 0;
+}
+.qlist-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.question-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-y: auto;
+}
+.question-nav-btn {
+    background-color: #e9e9e9;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.question-nav-btn.status-answered { background-color: var(--answered-green); color: #fff; }
+.question-nav-btn.status-saved { background-color: var(--saved-orange); color: #000; }
+.question-nav-btn.status-unanswered { background-color: var(--unanswered-red); color: #fff; }
+
+/* Bottom Footer */
+.bottom-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--bluebook-header);
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.footer-left, .footer-right, .footer-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.nav-btn {
+    background-color: var(--bluebook-active-blue);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.nav-btn.submit-btn {
+    background-color: var(--bluebook-red);
+}
